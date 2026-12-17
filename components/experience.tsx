@@ -4,7 +4,7 @@ import { Section } from "./section";
 
 export function Experience() {
   return (
-    <Section id="experience" title="Experience">
+    <Section id="experience" title="Experience" level={1}>
       <ol className="border-l-2 border-line">
         {site.experience.map(({ role, org, dates, impact, photos }) => (
           <li key={org} className="relative pb-10 pl-6 last:pb-0 sm:pl-8">
@@ -13,7 +13,7 @@ export function Experience() {
               className="absolute -left-[7px] top-2 size-3 rounded-full bg-accent"
             />
             <p className="font-mono text-sm text-muted">{dates}</p>
-            <h3 className="mt-1 text-xl">{role}</h3>
+            <h2 className="mt-1 text-xl">{role}</h2>
             <p className="text-muted">{org}</p>
             <p className="mt-2 max-w-[60ch]">{impact}</p>
             {photos.length > 0 && (

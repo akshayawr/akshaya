@@ -4,7 +4,7 @@ import { Section } from "./section";
 
 export function Projects() {
   return (
-    <Section id="projects" title="Projects">
+    <Section id="projects" title="Projects" level={1}>
       <ul className="space-y-6">
         {site.projects.map((project, index) => (
           <li key={project.name}>
@@ -36,7 +36,7 @@ function ProjectCard({
       <div className="grid gap-x-12 gap-y-5 lg:grid-cols-2">
         <div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <h3 className="text-2xl sm:text-3xl">{name}</h3>
+            <h2 className="text-2xl sm:text-3xl">{name}</h2>
             {award && (
               <span className="rounded-md bg-accent px-2.5 py-1 text-sm font-semibold text-on-accent">
                 {award}
@@ -53,7 +53,7 @@ function ProjectCard({
         </div>
 
         <div>
-          <h4 className="font-semibold">My part</h4>
+          <h3 className="font-sans font-semibold tracking-normal">My part</h3>
           <p className="mt-1">{role}</p>
           <ul
             aria-label="Built with"

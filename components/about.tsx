@@ -6,7 +6,7 @@ export function About() {
   const { heading, paragraphs, photo } = site.about;
 
   return (
-    <Section id="about" title={heading}>
+    <Section id="about" title={heading} level={1}>
       <div className="flex flex-col gap-8 md:flex-row md:items-start md:gap-12">
         <div className="max-w-[60ch] space-y-4 text-lg">
           {paragraphs.map((text) => (

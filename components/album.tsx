@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Album } from "@/content/site";
 
 /** Slight tilts, so an open album looks stuck in by hand. */
@@ -20,6 +20,13 @@ export function AlbumButton({
   const dialog = useRef<HTMLDialogElement>(null);
   // Photos are only added once opened, so closed albums cost nothing to load.
   const [opened, setOpened] = useState(false);
+
+  // Next.js keeps visited pages alive in the background. Close the album when
+  // its page goes away, or it would keep the next page from scrolling.
+  useEffect(() => {
+    const element = dialog.current;
+    return () => element?.close();
+  }, []);
 
   function open() {
     setOpened(true);

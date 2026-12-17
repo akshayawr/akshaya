@@ -1,6 +1,7 @@
 "use client";
 
 import * as m from "framer-motion/m";
+import { usePathname } from "next/navigation";
 import { useEffect, useSyncExternalStore } from "react";
 import { THEME_COLOR, THEME_KEY, type Theme } from "@/lib/theme";
 
@@ -51,13 +52,15 @@ export function ThemeToggle() {
     () => "night",
   );
   const isMorning = theme === "morning";
+  const pathname = usePathname();
 
-  // Keeps the mobile browser bar in step with the page.
+  // Keeps the mobile browser bar in step with the page. Next.js resets it on
+  // every page change, so it runs again then too.
   useEffect(() => {
     document
       .querySelector('meta[name="theme-color"]')
       ?.setAttribute("content", THEME_COLOR[theme]);
-  }, [theme]);
+  }, [theme, pathname]);
 
   return (
     <button

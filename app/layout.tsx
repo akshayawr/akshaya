@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Contact } from "@/components/contact";
+import { Header } from "@/components/header";
+import { MotionProvider } from "@/components/motion-provider";
 import { site } from "@/content/site";
 import { THEME_COLOR, themeScript } from "@/lib/theme";
 import "./globals.css";
@@ -21,7 +24,7 @@ const mono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: site.seo.title,
+  title: { default: site.seo.title, template: `%s | ${site.name}` },
   description: site.seo.description,
 };
 
@@ -41,7 +44,34 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           dangerouslySetInnerHTML={{ __html: themeScript(site.defaultTheme) }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <MotionProvider>
+          <a
+            href="#main"
+            className="sr-only z-50 rounded-lg bg-accent px-4 py-2 font-semibold text-on-accent focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+          >
+            Skip to content
+          </a>
+          <Header />
+          <main id="main" tabIndex={-1} className="outline-none">
+            {children}
+            <Contact />
+          </main>
+          <footer className="border-t border-line">
+            <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-6 text-sm text-muted sm:px-8">
+              <p>
+                {site.footer.builtBy} Last updated {site.footer.lastUpdated}.
+              </p>
+              <a
+                href="#top"
+                className="py-2 font-medium text-text underline decoration-line underline-offset-4 hover:decoration-current"
+              >
+                Back to top
+              </a>
+            </div>
+          </footer>
+        </MotionProvider>
+      </body>
     </html>
   );
 }

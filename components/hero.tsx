@@ -9,7 +9,6 @@ const secondaryButton =
 export function Hero() {
   return (
     <section
-      id="top"
       aria-labelledby="hero-heading"
       className="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-12 sm:px-8 sm:pt-16 lg:grid-cols-2 lg:gap-16"
     >
@@ -21,6 +20,7 @@ export function Hero() {
           {site.name}
         </h1>
         <p className="mt-5 max-w-[34ch] text-lg sm:text-xl">{site.tagline}</p>
+        <p className="mt-2 max-w-[40ch] text-muted">{site.lookingFor}</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <ResumeButton />
           <a href={site.links.linkedin} className={secondaryButton}>

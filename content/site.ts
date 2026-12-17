@@ -36,6 +36,14 @@ export type Project = {
   images: Photo[];
 };
 
+export type Page = {
+  href: string;
+  label: string;
+  /** Shown by Google and in link previews. */
+  description: string;
+  cover: { badge?: string; text: string; photos: string[] };
+};
+
 type Job = {
   role: string;
   org: string;
@@ -268,13 +276,58 @@ export const site = {
     resume: "/Akshaya-Meiyappan-Resume.pdf",
   },
 
-  /** Top nav. Each id must match a section id on the page. */
-  nav: [
-    { id: "about", label: "About" },
-    { id: "projects", label: "Projects" },
-    { id: "leadership", label: "Leadership" },
-    { id: "contact", label: "Contact" },
-  ],
+  /** Who you want to hear from. Shows under the tagline on the home page. */
+  lookingFor: "Looking for a 2027 internship in software, AI or fintech.",
+
+  /**
+   * The pages, in menu order. Each one also gets a photo cover on the home page.
+   * The first photo goes on top of the stack.
+   */
+  pages: {
+    projects: {
+      href: "/projects",
+      label: "Projects",
+      description:
+        "Hackathon and personal projects by Akshaya Meiyappan, including MacroTracker, 3rd Place at the NTU x Schroders FinTech Innovators Hackathon 2026.",
+      cover: {
+        badge: "3rd Place",
+        text: "MacroTracker won 3rd Place at the NTU x Schroders hackathon. See it, and the rest.",
+        photos: [
+          "/projects/macrotracker-team.webp",
+          "/projects/komunity-working.webp",
+          "/projects/macrotracker-pitch.webp",
+        ],
+      },
+    },
+    experience: {
+      href: "/experience",
+      label: "Experience",
+      description:
+        "Akshaya Meiyappan's work at NCID and IRAS, leadership roles at SMU, and skills.",
+      cover: {
+        text: "Work at NCID and IRAS, and the teams I’ve led at SMU.",
+        photos: [
+          "/photos/ncid.webp",
+          "/photos/vampire-lodge-class.webp",
+          "/photos/wit-presenting.webp",
+        ],
+      },
+    },
+    about: {
+      href: "/about",
+      label: "About me",
+      description:
+        "About Akshaya Meiyappan, a Computer Science student at SMU, with photo albums from outside the code.",
+      cover: {
+        text: "Who I am, and albums from SMU, Red Cross and before.",
+        photos: [
+          "/photos/akshaya.webp",
+          "/photos/friends.webp",
+          "/photos/cycling.webp",
+        ],
+      },
+    },
+  } satisfies Record<string, Page>,
 
   /**
    * The photos on the home screen. "Shuffle" deals the next hand.
@@ -290,7 +343,7 @@ export const site = {
     [
       { src: "/photos/friends.webp", alt: "Akshaya and friends posing in silly glasses and headbands", width: 1200, height: 899, caption: "SMU" },
       { src: "/photos/lodge-hackathon.webp", alt: "All the lodges together at the AI Lodge Hackathon 2026", width: 1200, height: 900, caption: "AI Lodge Hackathon" },
-      { src: "/photos/f1-car.webp", alt: "A blue Williams Formula 1 car on show in a mall", width: 900, height: 1200 },
+      { src: "/photos/f1-trophy.webp", alt: "Akshaya beside a trophy at a Formula 1 exhibition", width: 900, height: 1200 },
       { src: "/photos/red-cross-selfie.webp", alt: "Red Cross friends on a staircase, taking a selfie", width: 1200, height: 900, caption: "Red Cross" },
     ],
     [
@@ -302,7 +355,7 @@ export const site = {
   ] as Photo[][],
 
   about: {
-    heading: "About",
+    heading: "About me",
     paragraphs: [
       "I wanted to keep up with the news without doomscrolling, so I built a Telegram bot that sends me six stories every morning. Most of my projects start like that: something small bugs me, so I build a fix.",
       "I’m a Computer Science student at SMU (Class of 2029). Last year I interned as a data analyst at NCID, where I found out how much I enjoy turning messy data into something useful. Now I’m looking for a 2027 internship in software, AI or fintech, where I can keep building things that solve real problems.",
@@ -410,7 +463,6 @@ export const site = {
           { src: "/photos/friends.webp", alt: "Akshaya and friends posing in silly glasses and headbands", width: 1200, height: 899, caption: "Friends who commit to the bit" },
           { src: "/photos/smu-team.webp", alt: "A team in purple SMU shirts in a sports hall", width: 900, height: 1200 },
           { src: "/photos/cs101.webp", alt: "Akshaya and classmates in front of a CS101 slide that says good luck", width: 1200, height: 900, caption: "CS101, good luck slide included" },
-          { src: "/photos/tamizha.webp", alt: "Large group photo at a Tamizha event", width: 1200, height: 900, caption: "Tamizha" },
           { src: "/photos/studying.webp", alt: "Akshaya studying with friends, laptops open", width: 900, height: 1200 },
           { src: "/photos/destination-smu.webp", alt: "Photo booth strip from Destination SMU 2025", width: 426, height: 1280, caption: "Destination SMU, before I joined" },
         ],
@@ -434,9 +486,10 @@ export const site = {
         ],
       },
       {
-        title: "F1 and cycling",
+        title: "Outside of SMU",
         photos: [
           { src: "/photos/f1-car.webp", alt: "A blue Williams Formula 1 car on show in a mall", width: 900, height: 1200, caption: "Williams fan zone" },
+          { src: "/photos/tamizha.webp", alt: "Large group photo at a Tamizha event", width: 1200, height: 900, caption: "Tamizha" },
           { src: "/photos/cycling.webp", alt: "Cycling path on the bridge towards Marina Bay Sands", width: 900, height: 1200, caption: "Cycling past Marina Bay" },
           { src: "/photos/f1-trophy.webp", alt: "Akshaya beside a trophy at a Formula 1 exhibition", width: 900, height: 1200 },
           { src: "/photos/f1-colourful.webp", alt: "A shiny, rainbow-coloured Formula 1 car", width: 900, height: 1600 },

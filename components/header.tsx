@@ -1,6 +1,7 @@
+import Link from "next/link";
 import { site } from "@/content/site";
 import { GitHubIcon, LinkedInIcon, MailIcon } from "./icons";
-import { SectionNav } from "./section-nav";
+import { PageNav } from "./page-nav";
 import { ThemeToggle } from "./theme-toggle";
 
 const iconLink =
@@ -8,17 +9,21 @@ const iconLink =
 
 /**
  * Resume, LinkedIn, GitHub and email stay one tap away at every width.
- * On phones the section links wrap to a second row instead of hiding in a menu.
+ * On phones the page links wrap to a second row instead of hiding in a menu.
  */
 export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-1 px-4 pt-2 sm:px-8 md:py-2">
-        <a href="#top" className="mr-auto py-2 font-heading font-extrabold md:mr-6">
+        <Link
+          href="/"
+          className="mr-auto py-2 font-heading font-extrabold md:mr-6"
+        >
           {site.shortName}
-        </a>
+          <span className="sr-only">, home</span>
+        </Link>
 
-        <SectionNav className="order-last w-full md:order-none md:mr-auto md:w-auto" />
+        <PageNav className="order-last w-full md:order-none md:mr-auto md:w-auto" />
 
         <a href={site.links.github} aria-label="GitHub" className={iconLink}>
           <GitHubIcon />

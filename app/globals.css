@@ -1,27 +1,27 @@
 @import "tailwindcss";
 
-/* ---------- Colours: sage by day, deep green by night ---------- */
+/* ---------- Colours: dusty blue by day, slate by night ---------- */
 
 :root,
 [data-theme="night"] {
   color-scheme: dark;
-  --bg: #1d241d;
-  --surface: #2a332a;
-  --text: #eaefe6;
-  --muted: #aab7a6;
-  --line: #434f43;
+  --bg: #1b2433;
+  --surface: #273246;
+  --text: #e8ecf3;
+  --muted: #a9b4c8;
+  --line: #3d4a61;
   --accent: #e7a6b6;
-  --on-accent: #1d241d;
+  --on-accent: #1b2433;
   --accent-hover: #f0bcc8;
 }
 
 [data-theme="morning"] {
   color-scheme: light;
-  --bg: #d2d9cc;
-  --surface: #e6ebe1;
-  --text: #1f291e;
-  --muted: #465241;
-  --line: #adb8a5;
+  --bg: #cfd8e3;
+  --surface: #e3e9f0;
+  --text: #1b2433;
+  --muted: #455168;
+  --line: #a9b6c6;
   --accent: #8a2846;
   --on-accent: #ffffff;
   --accent-hover: #a03354;
