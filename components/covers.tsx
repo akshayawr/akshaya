@@ -24,6 +24,7 @@ export function Covers() {
               <span className="relative block">
                 <PhotoStack
                   photos={cover.photos}
+                  focus={cover.focus}
                   sizes="(min-width: 768px) 330px, 140px"
                   className="aspect-square md:aspect-[4/3]"
                 />

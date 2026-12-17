@@ -12,6 +12,8 @@ export type Photo = {
   width: number;
   height: number;
   caption?: string;
+  /** Plays this video instead, with the photo as its still. */
+  video?: string;
 };
 
 /** A set of photos that opens when you click it. The first one is the cover. */
@@ -41,7 +43,13 @@ export type Page = {
   label: string;
   /** Shown by Google and in link previews. */
   description: string;
-  cover: { badge?: string; text: string; photos: string[] };
+  cover: {
+    badge?: string;
+    text: string;
+    photos: string[];
+    /** Which part of the top photo to keep when it's cropped. */
+    focus?: "top";
+  };
 };
 
 type Job = {
@@ -109,6 +117,7 @@ const projects: Project[] = [
         width: 1100,
         height: 825,
       },
+      { src: "/projects/macrotracker-judges.webp", alt: "The MacroTracker team demoing the app to the judges", width: 900, height: 1200 },
       { src: "/projects/macrotracker-pitch.webp", alt: "The MacroTracker team setting up to present the pitch", width: 1100, height: 901 },
     ],
   },
@@ -188,6 +197,7 @@ const projects: Project[] = [
         height: 1200,
       },
       { src: "/projects/komunity-ogp.webp", alt: "The Komunity team at the Open Government Products office", width: 900, height: 1200 },
+      { src: "/projects/komunity-room.webp", alt: "Teams working around tables at The Good Hack", width: 1200, height: 802 },
     ],
   },
   {
@@ -244,6 +254,7 @@ const projects: Project[] = [
         width: 1200,
         height: 750,
       },
+      { src: "/projects/dailytldr-bot.webp", alt: "dailyTLDR’s morning message on Telegram, with numbered buttons to read more about each story", width: 780, height: 700 },
     ],
   },
 ];
@@ -252,13 +263,13 @@ export const site = {
   name: "Akshaya Meiyappan",
   shortName: "Akshaya",
   tagline:
-    "CS @ SMU. I build things with AI, usually at a hackathon.",
+    "Year 2 Computer Science Undergraduate @ SMU",
   url: "https://akshaya-meiyappan.vercel.app",
 
   seo: {
     title: "Akshaya Meiyappan | CS @ SMU, AI and full-stack",
     description:
-      "Akshaya Meiyappan is a Year 1 Computer Science student at SMU who builds AI and full-stack projects, and is looking for a 2027 internship.",
+      "Akshaya Meiyappan is a Year 2 Computer Science student at SMU who builds AI and full-stack projects, and is looking for a 2027 internship.",
   },
 
   /**
@@ -284,6 +295,21 @@ export const site = {
    * The first photo goes on top of the stack.
    */
   pages: {
+    about: {
+      href: "/about",
+      label: "About me",
+      description:
+        "About Akshaya Meiyappan, a Computer Science student at SMU, with photo albums from outside the code.",
+      cover: {
+        focus: "top",
+        text: "Who I am, and albums of school, friends, concerts and food.",
+        photos: [
+          "/photos/akshaya.webp",
+          "/photos/friends.webp",
+          "/photos/cycling.webp",
+        ],
+      },
+    },
     projects: {
       href: "/projects",
       label: "Projects",
@@ -303,27 +329,13 @@ export const site = {
       href: "/experience",
       label: "Experience",
       description:
-        "Akshaya Meiyappan's work at NCID and IRAS, leadership roles at SMU, and skills.",
+        "Akshaya Meiyappan's work at NCID and IRAS, leadership roles at SMU, education, awards and skills.",
       cover: {
-        text: "Work at NCID and IRAS, and the teams I’ve led at SMU.",
+        text: "Work at NCID and IRAS, the teams I’ve led at SMU, and my awards.",
         photos: [
           "/photos/ncid.webp",
           "/photos/vampire-lodge-class.webp",
           "/photos/wit-presenting.webp",
-        ],
-      },
-    },
-    about: {
-      href: "/about",
-      label: "About me",
-      description:
-        "About Akshaya Meiyappan, a Computer Science student at SMU, with photo albums from outside the code.",
-      cover: {
-        text: "Who I am, and albums from SMU, Red Cross and before.",
-        photos: [
-          "/photos/akshaya.webp",
-          "/photos/friends.webp",
-          "/photos/cycling.webp",
         ],
       },
     },
@@ -343,7 +355,7 @@ export const site = {
     [
       { src: "/photos/friends.webp", alt: "Akshaya and friends posing in silly glasses and headbands", width: 1200, height: 899, caption: "SMU" },
       { src: "/photos/lodge-hackathon.webp", alt: "All the lodges together at the AI Lodge Hackathon 2026", width: 1200, height: 900, caption: "AI Lodge Hackathon" },
-      { src: "/photos/f1-trophy.webp", alt: "Akshaya beside a trophy at a Formula 1 exhibition", width: 900, height: 1200 },
+      { src: "/photos/little-akshaya.webp", alt: "Akshaya as a child, in a red outfit and jewellery", width: 900, height: 870, caption: "Me, a while ago" },
       { src: "/photos/red-cross-selfie.webp", alt: "Red Cross friends on a staircase, taking a selfie", width: 1200, height: 900, caption: "Red Cross" },
     ],
     [
@@ -351,6 +363,12 @@ export const site = {
       { src: "/photos/tamizha.webp", alt: "Large group photo at a Tamizha event", width: 1200, height: 900, caption: "Tamizha" },
       { src: "/photos/cycling.webp", alt: "Cycling path on the bridge towards Marina Bay Sands", width: 900, height: 1200, caption: "Cycling" },
       { src: "/photos/cs101.webp", alt: "Akshaya and classmates in front of a CS101 slide that says good luck", width: 1200, height: 900, caption: "CS101" },
+    ],
+    [
+      { src: "/photos/friends-chitrakala.webp", alt: "Akshaya and friends in sarees with a dancer in full costume, at Chitrakala Arts", width: 1200, height: 800, caption: "Friends" },
+      { src: "/photos/cedar-guides-balloons.webp", alt: "Six Cedar Girl Guides in uniform, one holding up balloons", width: 1024, height: 768, caption: "Cedar Guides" },
+      { src: "/photos/nyjc-grad.webp", alt: "Akshaya and NYJC friends in uniform under a yellow balloon arch with bees", width: 900, height: 1200, caption: "NYJC" },
+      { src: "/photos/nyjc-red-cross.webp", alt: "NYJC Red Cross members in red Nanyang Junior College shirts", width: 1200, height: 900, caption: "NYJC Red Cross" },
     ],
   ] as Photo[][],
 
@@ -446,11 +464,33 @@ export const site = {
     },
   ] as Role[],
 
+  education: [
+    {
+      school: "Singapore Management University",
+      course: "BSc Computer Science, graduating 2029",
+      grade: "GPA 3.49 / 4.0",
+      dates: "Aug 2025 – now",
+    },
+    {
+      school: "Nanyang Junior College",
+      course: "GCE A Levels: Physics, Chemistry, Maths and Economics",
+      grade: "AAAA",
+      dates: "Feb 2023 – Nov 2024",
+    },
+  ],
+
+  awards: [
+    { award: "3rd Place", event: "NTU x Schroders FinTech Innovators Hackathon", year: "2026" },
+    { award: "Finalist", event: "HEAP Hackathon", year: "2026" },
+    { award: "Silver Award", event: "NTU Nanyang Research Programme", year: "2024" },
+  ],
+
   skills: [
     { group: "Languages", items: ["Python", "TypeScript", "JavaScript", "SQL", "C"] },
     { group: "Web", items: ["React", "Next.js", "Node.js", "Supabase"] },
     { group: "AI", items: ["LLM APIs", "RAG", "Prompt engineering"] },
     { group: "Data", items: ["Excel", "Logistic regression"] },
+    { group: "Also", items: ["Certified first aider", "Bilingual in English and Tamil"] },
   ],
 
   /** Albums near the end of the page. Click one to open it. */
@@ -460,10 +500,10 @@ export const site = {
       {
         title: "SMU",
         photos: [
-          { src: "/photos/friends.webp", alt: "Akshaya and friends posing in silly glasses and headbands", width: 1200, height: 899, caption: "Friends who commit to the bit" },
+          { src: "/photos/friends.webp", alt: "Akshaya and friends posing in silly glasses and headbands", width: 1200, height: 899, caption: "Freshmen Orientation 2026" },
           { src: "/photos/smu-team.webp", alt: "A team in purple SMU shirts in a sports hall", width: 900, height: 1200 },
-          { src: "/photos/cs101.webp", alt: "Akshaya and classmates in front of a CS101 slide that says good luck", width: 1200, height: 900, caption: "CS101, good luck slide included" },
-          { src: "/photos/studying.webp", alt: "Akshaya studying with friends, laptops open", width: 900, height: 1200 },
+          { src: "/photos/cs101.webp", alt: "Akshaya and classmates in front of a CS101 slide that says good luck", width: 1200, height: 900, caption: "CS101" },
+          { src: "/photos/studying.webp", alt: "Akshaya studying with friends, laptops open", width: 900, height: 1200, caption: "Studying at LKS" },
           { src: "/photos/destination-smu.webp", alt: "Photo booth strip from Destination SMU 2025", width: 426, height: 1280, caption: "Destination SMU, before I joined" },
         ],
       },
@@ -480,20 +520,59 @@ export const site = {
         title: "Before SMU",
         photos: [
           { src: "/photos/nyjc-class.webp", alt: "Akshaya’s NYJC class in the school hall", width: 900, height: 1200, caption: "NYJC class" },
-          { src: "/photos/cedar-guides.webp", alt: "Cedar Girl Guides in uniform, sitting together on a staircase", width: 1200, height: 900, caption: "Cedar Guides" },
+          { src: "/photos/cedar-guides-group.webp", alt: "Cedar Girl Guides in uniform, sitting and standing along a low wall", width: 1200, height: 900, caption: "Cedar Guides" },
+          { src: "/photos/nyjc-grad.webp", alt: "Akshaya and NYJC friends in uniform under a yellow balloon arch with bees", width: 900, height: 1200, caption: "NYJC graduation" },
+          { src: "/photos/nyjc-red-cross.webp", alt: "NYJC Red Cross members in red Nanyang Junior College shirts", width: 1200, height: 900, caption: "NYJC Red Cross" },
+          { src: "/photos/nyjc-class-friends.webp", alt: "Selfie of Akshaya and four classmates in purple shirts by a running track", width: 1200, height: 900, caption: "NYJC class friends" },
           { src: "/photos/nyjc-orientation.webp", alt: "NYJC orientation group in red shirts", width: 900, height: 1200, caption: "NYJC orientation" },
+          { src: "/photos/nyjc-ics.webp", alt: "Selfie of Akshaya and four friends in Indian outfits on a staircase", width: 1200, height: 675, caption: "NYJC ICS" },
+          { src: "/photos/nyjc-pw.webp", alt: "Akshaya and four groupmates in uniform on a running track", width: 768, height: 1024, caption: "NYJC Project Work group" },
+          { src: "/photos/cedar-guides-balloons.webp", alt: "Six Cedar Girl Guides in uniform, one holding up balloons", width: 1024, height: 768, caption: "Cedar Guides" },
+          { src: "/photos/cedar-guides.webp", alt: "Cedar Girl Guides in uniform, sitting together on a staircase", width: 1200, height: 900, caption: "Cedar Guides" },
+          { src: "/photos/cedar-helikopter.webp", alt: "Class photo in red and yellow shirts under a sign that says 4 Helikopter", width: 1200, height: 900, caption: "Cedar, 4 Helikopter" },
+          { src: "/photos/cedar-class-yellow.webp", alt: "Cedar classmates in yellow shirts crowding into a classroom selfie", width: 1200, height: 902, caption: "Cedar class" },
+          { src: "/photos/cedar-class-blue.webp", alt: "Cedar class in blue uniforms with their teacher, in front of a whiteboard", width: 1200, height: 900, caption: "Cedar class" },
           { src: "/photos/little-akshaya.webp", alt: "Akshaya as a child, in a red outfit and jewellery", width: 900, height: 870, caption: "Me, a while ago" },
         ],
       },
       {
         title: "Outside of SMU",
         photos: [
-          { src: "/photos/f1-car.webp", alt: "A blue Williams Formula 1 car on show in a mall", width: 900, height: 1200, caption: "Williams fan zone" },
+          { src: "/photos/friends-stage.webp", alt: "Akshaya and five friends in Indian outfits on a stage", width: 1200, height: 900, caption: "Friends" },
           { src: "/photos/tamizha.webp", alt: "Large group photo at a Tamizha event", width: 1200, height: 900, caption: "Tamizha" },
+          { src: "/photos/concert.webp", alt: "A singer on stage and on the big screen, with a full arena behind", width: 900, height: 1200, caption: "Concert" },
+          { src: "/photos/friends-chitrakala.webp", alt: "Akshaya and friends in sarees with a dancer in full costume, at Chitrakala Arts", width: 1200, height: 800, caption: "Supporting a friend’s dance performance" },
           { src: "/photos/cycling.webp", alt: "Cycling path on the bridge towards Marina Bay Sands", width: 900, height: 1200, caption: "Cycling past Marina Bay" },
-          { src: "/photos/f1-trophy.webp", alt: "Akshaya beside a trophy at a Formula 1 exhibition", width: 900, height: 1200 },
-          { src: "/photos/f1-colourful.webp", alt: "A shiny, rainbow-coloured Formula 1 car", width: 900, height: 1600 },
-          { src: "/photos/f1-winners.webp", alt: "Posters of Singapore Grand Prix winners Sebastian Vettel and Fernando Alonso", width: 1200, height: 900 },
+          { src: "/photos/concert-lights.webp", video: "/videos/concert-lights.mp4", alt: "Video of a stadium concert, with blue lasers sweeping over the crowd", width: 832, height: 464, caption: "Press play" },
+          { src: "/photos/concert-friends.webp", alt: "Night-time selfie of Akshaya and friends, some wearing wristbands", width: 1200, height: 900, caption: "Concert night" },
+          { src: "/photos/f1-trophy.webp", alt: "Akshaya beside a trophy at a Formula 1 exhibition", width: 900, height: 1200, caption: "F1 exhibition" },
+          { src: "/photos/f1-colourful.webp", alt: "A shiny, rainbow-coloured Formula 1 car", width: 900, height: 1600, caption: "F1 exhibition" },
+          { src: "/photos/f1-winners.webp", alt: "Posters of Singapore Grand Prix winners Sebastian Vettel and Fernando Alonso", width: 1200, height: 900, caption: "F1 exhibition" },
+        ],
+      },
+      {
+        title: "Food",
+        photos: [
+          { src: "/photos/food-tacos.webp", alt: "Tacos with lime, salsa and hot sauce", width: 675, height: 1200 },
+          { src: "/photos/food-chick-fil-a.webp", alt: "Two Chick-fil-A meals with waffle fries, and a name card that says Akshaya", width: 900, height: 675, caption: "Chick-fil-A, with my name on it" },
+          { src: "/photos/food-acai.webp", alt: "Açaí bowl with mango, banana, kiwi and chocolate sauce", width: 900, height: 1200 },
+          { src: "/photos/food-sweet-potato-fries.webp", alt: "Sweet potato fries, a chicken rice bowl and slaw", width: 900, height: 1200 },
+          { src: "/photos/food-yo-chi.webp", alt: "Two cups of Yo-Chi frozen yoghurt", width: 900, height: 1200, caption: "Yo-Chi" },
+          { src: "/photos/food-yangguofu.webp", alt: "Dry and soup mala bowls from Yang Guo Fu", width: 900, height: 1200, caption: "Mala" },
+          { src: "/photos/food-sides.webp", alt: "Fried chicken, waffle fries and mac and cheese from Sides", width: 900, height: 675, caption: "Sides" },
+          { src: "/photos/food-rice-bowls.webp", alt: "Rice bowls with egg and fried prawns, and two iced drinks", width: 900, height: 1200 },
+          { src: "/photos/food-noodle-soups.webp", alt: "Noodle soups topped with herbs, and a papaya salad", width: 900, height: 1200 },
+          { src: "/photos/food-pasta-sharing.webp", alt: "Five plates of pasta on a wooden table", width: 900, height: 675 },
+          { src: "/photos/food-mala-noodles.webp", alt: "Two plates of mala noodles with iced drinks", width: 900, height: 1200 },
+          { src: "/photos/food-baked-rice.webp", alt: "Two claypots of cheesy baked rice", width: 900, height: 1200 },
+          { src: "/photos/food-bento.webp", alt: "Bento set and a plate of curry rice with fried prawns", width: 900, height: 1200 },
+          { src: "/photos/food-thai-spread.webp", alt: "A shared table of noodles, fish and chips, satay and curry soup", width: 900, height: 675 },
+          { src: "/photos/food-penne.webp", alt: "Two plates of creamy penne", width: 900, height: 1200 },
+          { src: "/photos/food-mala-plates.webp", alt: "Two plates of mala seen from above", width: 900, height: 1200 },
+          { src: "/photos/food-noodles-lemon.webp", alt: "Two bowls of noodle soup and a lemon chia drink", width: 900, height: 900 },
+          { src: "/photos/food-chicken-chop.webp", alt: "Two plates of fried chicken chop with rice, corn and salad", width: 900, height: 1200 },
+          { src: "/photos/food-chicken-spaghetti.webp", alt: "Grilled chicken with spaghetti on black plates", width: 900, height: 1200 },
+          { src: "/photos/food-prata.webp", alt: "Prata with egg and cheese, and fried noodles topped with an egg", width: 900, height: 1200 },
         ],
       },
     ] as Album[],

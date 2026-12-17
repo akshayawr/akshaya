@@ -4,10 +4,12 @@ import Image from "next/image";
 export function PhotoStack({
   photos,
   sizes,
+  focus,
   className = "aspect-square",
 }: {
   photos: string[];
   sizes: string;
+  focus?: "top";
   className?: string;
 }) {
   const [cover, ...behind] = photos.slice(0, 3);
@@ -33,7 +35,9 @@ export function PhotoStack({
         alt=""
         fill
         sizes={sizes}
-        className="rounded-xl object-cover shadow-[0_4px_14px_rgb(0_0_0/0.25)]"
+        className={`rounded-xl object-cover shadow-[0_4px_14px_rgb(0_0_0/0.25)] ${
+          focus === "top" ? "object-top" : ""
+        }`}
       />
     </span>
   );

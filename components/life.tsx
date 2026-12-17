@@ -8,7 +8,7 @@ export function Life() {
 
   return (
     <Section id="life" title={heading}>
-      <ul className="grid grid-cols-2 gap-x-6 gap-y-10 sm:gap-x-10 lg:grid-cols-4">
+      <ul className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 sm:gap-x-10 lg:grid-cols-5 lg:gap-x-8">
         {albums.map((album) => (
           <li key={album.title}>
             <AlbumStack {...album} />

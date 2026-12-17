@@ -1,10 +1,10 @@
 # akshaya
 
-The personal site of Akshaya Meiyappan, a Year 1 Computer Science student at SMU.
+The personal site of Akshaya Meiyappan, a Year 2 Computer Science student at SMU.
 
 **Live:** [akshaya-meiyappan.vercel.app](https://akshaya-meiyappan.vercel.app)
 
-Four pages (Home, Projects, Experience and About me) with a dusty blue and berry palette, photos you can drag around, and albums to open.
+Four pages (Home, About me, Projects and Experience) with a dusty blue and berry palette, photos you can drag around, and albums to open.
 
 ## Built with
 
@@ -31,6 +31,7 @@ All the text and links are in [`content/site.ts`](content/site.ts). Components o
 | The About picture | Replace `public/photos/akshaya.webp` (square). |
 | Other photos | Put WebP files in `public/photos`, then edit `heroPhotos`, the `life` albums, or the `photos` on a job or role. |
 | The menu, home page covers and Google descriptions | `pages` |
+| A video in an album | Put an MP4 in `public/videos`, then add `video` to a photo. The photo is its still. |
 | The footer date | `footer.lastUpdated` |
 | The resume | Replace `public/Akshaya-Meiyappan-Resume.pdf`. |
 
