@@ -16,12 +16,10 @@ export function SectionNav({ className = "" }: { className?: string }) {
         window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 4;
       let current: string | null = null;
-      for (const { id } of site.nav) {
-        const section = document.getElementById(id);
-        if (!section) continue;
+      for (const section of document.querySelectorAll("main > section[id]")) {
         const reached =
           section.getBoundingClientRect().top <= window.innerHeight * 0.4;
-        if (reached || atBottom) current = id;
+        if (reached || atBottom) current = section.id;
       }
       setActive(current);
     };

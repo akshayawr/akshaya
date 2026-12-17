@@ -1,11 +1,14 @@
+import { About } from "@/components/about";
 import { Contact } from "@/components/contact";
+import { Experience } from "@/components/experience";
 import { Header } from "@/components/header";
 import { Hero } from "@/components/hero";
+import { Leadership } from "@/components/leadership";
 import { MotionProvider } from "@/components/motion-provider";
+import { Now } from "@/components/now";
+import { Projects } from "@/components/projects";
+import { Skills } from "@/components/skills";
 import { site } from "@/content/site";
-
-// Phase 2 replaces these with the real sections.
-const upNext = ["about", "projects", "leadership"];
 
 export default function Home() {
   return (
@@ -19,21 +22,12 @@ export default function Home() {
       <Header />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
-        {site.nav
-          .filter(({ id }) => upNext.includes(id))
-          .map(({ id, label }) => (
-            <section
-              key={id}
-              id={id}
-              aria-labelledby={`${id}-heading`}
-              className="mx-auto min-h-[45svh] max-w-6xl px-4 py-20 sm:px-8"
-            >
-              <h2 id={`${id}-heading`} className="text-3xl sm:text-4xl">
-                {label}
-              </h2>
-              <p className="mt-3 text-muted">Placeholder. Coming in Phase 2.</p>
-            </section>
-          ))}
+        <About />
+        <Projects />
+        <Experience />
+        <Leadership />
+        <Skills />
+        <Now />
         <Contact />
       </main>
       <footer className="border-t border-line">
