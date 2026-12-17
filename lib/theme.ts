@@ -5,8 +5,8 @@ export type Theme = "night" | "morning";
 export const THEME_KEY = "theme";
 
 export const THEME_COLOR: Record<Theme, string> = {
-  night: "#1B2433",
-  morning: "#CFD8E3",
+  night: "#1D241D",
+  morning: "#D2D9CC",
 };
 
 /** Runs in <head> before first paint, so the page never flashes the wrong theme. */

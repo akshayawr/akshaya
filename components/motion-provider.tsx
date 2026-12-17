@@ -4,9 +4,9 @@ import { LazyMotion, MotionConfig } from "framer-motion";
 
 // Fetched after the page is interactive, so animation never delays the content.
 const loadFeatures = () =>
-  import("framer-motion").then((mod) => mod.domAnimation);
+  import("framer-motion").then((mod) => mod.domMax);
 
-/** Loads only the light animation bundle and honours prefers-reduced-motion. */
+/** Loads the animation and drag features, and honours prefers-reduced-motion. */
 export function MotionProvider({ children }: { children: React.ReactNode }) {
   return (
     <LazyMotion features={loadFeatures} strict>

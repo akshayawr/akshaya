@@ -6,7 +6,7 @@ export function Experience() {
   return (
     <Section id="experience" title="Experience">
       <ol className="border-l-2 border-line">
-        {site.experience.map(({ role, org, dates, impact, photo }) => (
+        {site.experience.map(({ role, org, dates, impact, photos }) => (
           <li key={org} className="relative pb-10 pl-6 last:pb-0 sm:pl-8">
             <span
               aria-hidden="true"
@@ -16,13 +16,21 @@ export function Experience() {
             <h3 className="mt-1 text-xl">{role}</h3>
             <p className="text-muted">{org}</p>
             <p className="mt-2 max-w-[60ch]">{impact}</p>
-            {photo && (
-              <Image
-                {...photo}
-                alt={photo.alt}
-                sizes="(min-width: 640px) 420px, 85vw"
-                className="mt-4 h-auto w-full max-w-[420px] rounded-xl"
-              />
+            {photos.length > 0 && (
+              <ul className="mt-5 grid gap-3 sm:grid-cols-3 sm:gap-4">
+                {photos.map(({ src, alt, width, height }) => (
+                  <li key={src}>
+                    <Image
+                      src={src}
+                      alt={alt}
+                      width={width}
+                      height={height}
+                      sizes="(min-width: 640px) 340px, 85vw"
+                      className="aspect-[4/3] w-full rounded-xl object-cover"
+                    />
+                  </li>
+                ))}
+              </ul>
             )}
           </li>
         ))}

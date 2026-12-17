@@ -4,7 +4,7 @@ The personal site of Akshaya Meiyappan, a Year 1 Computer Science student at SMU
 
 **Live:** [akshaya-meiyappan.vercel.app](https://akshaya-meiyappan.vercel.app)
 
-It's one scrolling page with a muted blue and berry palette, and lots of photos.
+It's one scrolling page with a sage and berry palette, photos you can drag around, and albums to open.
 
 ## Built with
 
@@ -29,7 +29,7 @@ All the text and links are in [`content/site.ts`](content/site.ts). Components o
 | Project pictures | Put WebP files (under 200 KB) in `public/projects`, then list them in `images` with their size. |
 | A pitch deck | Put the PDF in `public/decks`, then link to it in `links`. |
 | The About picture | Replace `public/photos/akshaya.webp` (square). |
-| Other photos | Put WebP files in `public/photos`, then edit `heroPhotos`, `life`, or the `photo` on a job or role. |
+| Other photos | Put WebP files in `public/photos`, then edit `heroPhotos`, the `life` albums, or the `photos` on a job or role. |
 | The footer date | `footer.lastUpdated` |
 | The resume | Replace `public/Akshaya-Meiyappan-Resume.pdf`. |
 

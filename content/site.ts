@@ -6,7 +6,16 @@
 export type ThemeDefault = "night" | "system";
 
 /** Width and height are the file's real size, so nothing jumps while it loads. */
-export type Photo = { src: string; alt: string; width: number; height: number };
+export type Photo = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption?: string;
+};
+
+/** A set of photos that opens when you click it. The first one is the cover. */
+export type Album = { title: string; photos: Photo[] };
 
 export type Project = {
   name: string;
@@ -32,7 +41,18 @@ type Job = {
   org: string;
   dates: string;
   impact: string;
-  photo?: Photo;
+  photos: Photo[];
+};
+
+type Role = {
+  number: string;
+  unit: string;
+  role: string;
+  org: string;
+  dates: string;
+  text: string;
+  /** Leave empty for no picture. Two or more open as an album. */
+  photos: Photo[];
 };
 
 /** Shown in this order. To add a project, copy a block and edit it. */
@@ -43,7 +63,7 @@ const projects: Project[] = [
     pitch:
       "An AI news platform that shows asset managers which stories are moving markets, and how they connect.",
     award: "3rd Place",
-    role: "I co-presented the final pitch to the judges. My teammates led most of the build.",
+    role: "I worked on the pitch with my team and co-presented it to the judges.",
     stack: ["React", "Next.js", "Supabase pgvector", "OpenAI", "D3"],
     links: [
       { label: "GitHub", href: "https://github.com/tancysam/MacroTracker" },
@@ -81,6 +101,7 @@ const projects: Project[] = [
         width: 1100,
         height: 825,
       },
+      { src: "/projects/macrotracker-pitch.webp", alt: "The MacroTracker team setting up to present the pitch", width: 1100, height: 901 },
     ],
   },
   {
@@ -158,6 +179,7 @@ const projects: Project[] = [
         width: 900,
         height: 1200,
       },
+      { src: "/projects/komunity-ogp.webp", alt: "The Komunity team at the Open Government Products office", width: 900, height: 1200 },
     ],
   },
   {
@@ -222,13 +244,13 @@ export const site = {
   name: "Akshaya Meiyappan",
   shortName: "Akshaya",
   tagline:
-    "CS @ SMU. I build AI and full-stack tools for real people in Singapore.",
+    "CS @ SMU. I build things with AI, usually at a hackathon.",
   url: "https://akshaya-meiyappan.vercel.app",
 
   seo: {
     title: "Akshaya Meiyappan | CS @ SMU, AI and full-stack",
     description:
-      "Akshaya Meiyappan is a Year 1 Computer Science student at SMU who builds AI and full-stack tools for real people in Singapore.",
+      "Akshaya Meiyappan is a Year 1 Computer Science student at SMU who builds AI and full-stack projects, and is looking for a 2027 internship.",
   },
 
   /**
@@ -254,37 +276,30 @@ export const site = {
     { id: "contact", label: "Contact" },
   ],
 
-  /** The pile of photos on the home screen. Exactly four: their positions are set in components/photo-pile.tsx. */
+  /**
+   * The photos on the home screen. "Shuffle" deals the next hand.
+   * Each hand needs four: wide, wide, tall, wide.
+   */
   heroPhotos: [
-    {
-      src: "/photos/vampire-lodge.webp",
-      alt: "Akshaya and the Vampire Lodge team at the AI Lodge Hackathon, one of them in a vampire cape",
-      width: 1200,
-      height: 900,
-      caption: "Vampire Lodge",
-    },
-    {
-      src: "/photos/wit-presenting.webp",
-      alt: "Akshaya presenting the finance role at an SMU Women in Tech session",
-      width: 900,
-      height: 1200,
-      caption: "Women in Tech",
-    },
-    {
-      src: "/photos/f1.webp",
-      alt: "Akshaya in front of a Singapore Grand Prix history display",
-      width: 900,
-      height: 1600,
-      caption: "F1 fan",
-    },
-    {
-      src: "/photos/red-cross-cycling.webp",
-      alt: "Akshaya and two Red Cross friends with their bikes by the sea",
-      width: 1100,
-      height: 825,
-      caption: "Red Cross",
-    },
-  ],
+    [
+      { src: "/photos/awsome-lodge.webp", alt: "Akshaya with AWSome Lodge in front of their title slide", width: 1200, height: 900, caption: "AI Lodge" },
+      { src: "/photos/wit-social-night.webp", alt: "Everyone at the SMU Women in Tech Social Night 2026", width: 978, height: 715, caption: "Women in Tech" },
+      { src: "/photos/f1.webp", alt: "Akshaya in front of a Singapore Grand Prix history display", width: 900, height: 1600 },
+      { src: "/photos/red-cross-cycling.webp", alt: "Akshaya and two Red Cross friends with their bikes by the sea", width: 1100, height: 825, caption: "Red Cross" },
+    ],
+    [
+      { src: "/photos/friends.webp", alt: "Akshaya and friends posing in silly glasses and headbands", width: 1200, height: 899, caption: "SMU" },
+      { src: "/photos/lodge-hackathon.webp", alt: "All the lodges together at the AI Lodge Hackathon 2026", width: 1200, height: 900, caption: "AI Lodge Hackathon" },
+      { src: "/photos/f1-car.webp", alt: "A blue Williams Formula 1 car on show in a mall", width: 900, height: 1200 },
+      { src: "/photos/red-cross-selfie.webp", alt: "Red Cross friends on a staircase, taking a selfie", width: 1200, height: 900, caption: "Red Cross" },
+    ],
+    [
+      { src: "/photos/ncid.webp", alt: "Akshaya with the team at NCID, making peace signs", width: 1200, height: 900, caption: "NCID" },
+      { src: "/photos/tamizha.webp", alt: "Large group photo at a Tamizha event", width: 1200, height: 900, caption: "Tamizha" },
+      { src: "/photos/cycling.webp", alt: "Cycling path on the bridge towards Marina Bay Sands", width: 900, height: 1200, caption: "Cycling" },
+      { src: "/photos/cs101.webp", alt: "Akshaya and classmates in front of a CS101 slide that says good luck", width: 1200, height: 900, caption: "CS101" },
+    ],
+  ] as Photo[][],
 
   about: {
     heading: "About",
@@ -308,12 +323,11 @@ export const site = {
       dates: "Apr – Jul 2025",
       impact:
         "Cleaned vaccination datasets and ran the summary statistics and logistic regression behind the team’s research on vaccine co-administration.",
-      photo: {
-        src: "/photos/ncid.webp",
-        alt: "Akshaya with the team at NCID",
-        width: 1200,
-        height: 900,
-      },
+      photos: [
+        { src: "/photos/ncid.webp", alt: "Akshaya with the team at NCID, making peace signs", width: 1200, height: 900 },
+        { src: "/photos/ncid-cake.webp", alt: "The NCID team around a table with a small birthday cake", width: 1200, height: 900 },
+        { src: "/photos/ncid-table.webp", alt: "The NCID team sitting around a long table", width: 1200, height: 900 },
+      ],
     },
     {
       role: "Customer Service Officer",
@@ -321,6 +335,7 @@ export const site = {
       dates: "Feb – Mar 2025",
       impact:
         "Helped taxpayers and employers every day, working out basic tax computations and what to do next.",
+      photos: [],
     },
   ] as Job[],
 
@@ -332,40 +347,38 @@ export const site = {
       org: "SMU Red Cross",
       dates: "Apr – Dec 2026",
       text: "Co-led 9 committee members and 16 volunteers across 5 student care centres, on a budget of about $806.",
-      photo: {
-        src: "/photos/red-cross-first-aid.webp",
-        alt: "Red Cross volunteers outside a Singapore Red Cross first aid post",
-        width: 1200,
-        height: 900,
-      },
+      photos: [],
     },
     {
-      number: "8–10",
+      number: "11",
       unit: "lodgers mentored",
       role: "Lodge Captain, Vampire Lodge",
       org: "SMU BIA AI Lodge",
       dates: "Aug – Nov 2026",
       text: "Co-led a 10-week applied AI programme on LLM APIs, agents and RAG, and helped each lodger build their own project.",
-      photo: {
-        src: "/photos/vampire-lodge-class.webp",
-        alt: "Vampire Lodge after a class on vector embeddings",
-        width: 1200,
-        height: 900,
-      },
+      photos: [
+        { src: "/photos/vampire-lodge-class.webp", alt: "Vampire Lodge after a class on vector embeddings", width: 1200, height: 900 },
+        { src: "/photos/vampire-lodge.webp", alt: "Vampire Lodge at the AI Lodge Hackathon, one of them in a vampire cape", width: 1200, height: 900, caption: "AI Lodge Hackathon" },
+        { src: "/photos/vampire-lodge-first.webp", alt: "Vampire Lodge posing in front of their title slide", width: 900, height: 1200 },
+        { src: "/photos/vampire-lodge-evening.webp", alt: "Akshaya and four lodgers making peace signs", width: 1200, height: 900 },
+        { src: "/photos/lodge-hackathon.webp", alt: "All the lodges together at the AI Lodge Hackathon 2026", width: 1200, height: 900, caption: "All the lodges, AI Lodge Hackathon 2026" },
+        { src: "/photos/lodge-hackathon-friends.webp", alt: "Akshaya and friends at the AI Lodge Hackathon", width: 1200, height: 900 },
+        { src: "/photos/awsome-lodge.webp", alt: "AWSome Lodge in front of their title slide", width: 1200, height: 900, caption: "AWSome Lodge, where I started as a lodger" },
+        { src: "/photos/lodge-dinner.webp", alt: "AWSome Lodge at a long dinner table", width: 900, height: 1200, caption: "AWSome Lodge dinner" },
+        { src: "/photos/summer-lodge.webp", alt: "Summer Lodge group photo", width: 1200, height: 900, caption: "Summer Lodge" },
+      ],
     },
     {
       number: "3",
       unit: "events budgeted",
-      role: "Honorary Finance Secretary",
+      role: "Honorary Finance Secretary (Big 4)",
       org: "SMU Women in Tech",
       dates: "Apr 2026 – now",
       text: "Plan the yearly budget and manage spending for a social night, an info session and an interview workshop.",
-      photo: {
-        src: "/photos/wit-social-night.webp",
-        alt: "Everyone at the SMU Women in Tech Social Night 2026",
-        width: 978,
-        height: 715,
-      },
+      photos: [
+        { src: "/photos/wit-social-night.webp", alt: "Everyone at the SMU Women in Tech Social Night 2026", width: 978, height: 715, caption: "Social Night 2026" },
+        { src: "/photos/wit-presenting.webp", alt: "Akshaya presenting the finance deputy role", width: 900, height: 1200, caption: "Explaining the finance deputy role" },
+      ],
     },
     {
       number: "1",
@@ -374,14 +387,11 @@ export const site = {
       org: "SMU Red Cross",
       dates: "Dec 2025 – now",
       text: "Run recruitment, manpower and attendance, plan welfare sessions, and listen when something’s wrong.",
-      photo: {
-        src: "/photos/red-cross-youth.webp",
-        alt: "Red Cross Youth members at an event, some holding teddy bears",
-        width: 1200,
-        height: 900,
-      },
+      photos: [
+        { src: "/photos/red-cross-youth.webp", alt: "Red Cross Youth members at an event, some holding teddy bears", width: 1200, height: 900 },
+      ],
     },
-  ],
+  ] as Role[],
 
   skills: [
     { group: "Languages", items: ["Python", "TypeScript", "JavaScript", "SQL", "C"] },
@@ -390,20 +400,50 @@ export const site = {
     { group: "Data", items: ["Excel", "Logistic regression"] },
   ],
 
-  /** The photo grid near the end of the page. */
+  /** Albums near the end of the page. Click one to open it. */
   life: {
     heading: "Outside the code",
-    photos: [
-      { src: "/photos/friends.webp", alt: "Akshaya and friends posing in silly glasses and headbands", width: 1200, height: 899, caption: "Friends who commit to the bit" },
-      { src: "/photos/f1-car.webp", alt: "A blue Williams Formula 1 car on show in a mall", width: 900, height: 1200, caption: "Williams fan zone" },
-      { src: "/photos/cycling.webp", alt: "Cycling path on the bridge towards Marina Bay Sands", width: 900, height: 1200, caption: "Cycling past Marina Bay" },
-      { src: "/photos/tamizha.webp", alt: "Large group photo at a Tamizha event", width: 1200, height: 900, caption: "Tamizha" },
-      { src: "/photos/cs101.webp", alt: "Akshaya and classmates in front of a CS101 slide that says good luck", width: 1200, height: 900, caption: "CS101, good luck slide included" },
-      { src: "/photos/lodge-dinner.webp", alt: "Long dinner table with friends from AI Lodge", width: 900, height: 1200, caption: "AI Lodge dinner" },
-      { src: "/photos/cedar-guides.webp", alt: "Cedar Girl Guides in uniform, sitting together on a staircase", width: 1200, height: 900, caption: "Cedar Guides" },
-      { src: "/photos/nyjc-class.webp", alt: "Akshaya’s NYJC class in the school hall", width: 900, height: 1200, caption: "NYJC class" },
-      { src: "/photos/nyjc-orientation.webp", alt: "NYJC orientation group in red shirts", width: 900, height: 1200, caption: "NYJC orientation" },
-    ],
+    albums: [
+      {
+        title: "SMU",
+        photos: [
+          { src: "/photos/friends.webp", alt: "Akshaya and friends posing in silly glasses and headbands", width: 1200, height: 899, caption: "Friends who commit to the bit" },
+          { src: "/photos/smu-team.webp", alt: "A team in purple SMU shirts in a sports hall", width: 900, height: 1200 },
+          { src: "/photos/cs101.webp", alt: "Akshaya and classmates in front of a CS101 slide that says good luck", width: 1200, height: 900, caption: "CS101, good luck slide included" },
+          { src: "/photos/tamizha.webp", alt: "Large group photo at a Tamizha event", width: 1200, height: 900, caption: "Tamizha" },
+          { src: "/photos/studying.webp", alt: "Akshaya studying with friends, laptops open", width: 900, height: 1200 },
+          { src: "/photos/destination-smu.webp", alt: "Photo booth strip from Destination SMU 2025", width: 426, height: 1280, caption: "Destination SMU, before I joined" },
+        ],
+      },
+      {
+        title: "Red Cross",
+        photos: [
+          { src: "/photos/red-cross-first-aid.webp", alt: "Red Cross volunteers outside a Singapore Red Cross first aid post", width: 1200, height: 900 },
+          { src: "/photos/red-cross-cycling.webp", alt: "Akshaya and two Red Cross friends with their bikes by the sea", width: 1100, height: 825 },
+          { src: "/photos/red-cross-selfie.webp", alt: "Red Cross friends on a staircase, taking a selfie", width: 1200, height: 900 },
+          { src: "/photos/red-cross-youth.webp", alt: "Red Cross Youth members at an event, some holding teddy bears", width: 1200, height: 900 },
+        ],
+      },
+      {
+        title: "Before SMU",
+        photos: [
+          { src: "/photos/nyjc-class.webp", alt: "Akshaya’s NYJC class in the school hall", width: 900, height: 1200, caption: "NYJC class" },
+          { src: "/photos/cedar-guides.webp", alt: "Cedar Girl Guides in uniform, sitting together on a staircase", width: 1200, height: 900, caption: "Cedar Guides" },
+          { src: "/photos/nyjc-orientation.webp", alt: "NYJC orientation group in red shirts", width: 900, height: 1200, caption: "NYJC orientation" },
+          { src: "/photos/little-akshaya.webp", alt: "Akshaya as a child, in a red outfit and jewellery", width: 900, height: 870, caption: "Me, a while ago" },
+        ],
+      },
+      {
+        title: "F1 and cycling",
+        photos: [
+          { src: "/photos/f1-car.webp", alt: "A blue Williams Formula 1 car on show in a mall", width: 900, height: 1200, caption: "Williams fan zone" },
+          { src: "/photos/cycling.webp", alt: "Cycling path on the bridge towards Marina Bay Sands", width: 900, height: 1200, caption: "Cycling past Marina Bay" },
+          { src: "/photos/f1-trophy.webp", alt: "Akshaya beside a trophy at a Formula 1 exhibition", width: 900, height: 1200 },
+          { src: "/photos/f1-colourful.webp", alt: "A shiny, rainbow-coloured Formula 1 car", width: 900, height: 1600 },
+          { src: "/photos/f1-winners.webp", alt: "Posters of Singapore Grand Prix winners Sebastian Vettel and Fernando Alonso", width: 1200, height: 900 },
+        ],
+      },
+    ] as Album[],
   },
 
   contact: {

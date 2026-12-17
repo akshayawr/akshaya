@@ -24,6 +24,17 @@ function setTheme(theme: Theme) {
   }
 }
 
+/** The new theme spreads out from the toggle. Older browsers just switch. */
+function switchTheme(theme: Theme, button: HTMLElement) {
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced || !document.startViewTransition) return setTheme(theme);
+
+  const { left, top, width, height } = button.getBoundingClientRect();
+  root().style.setProperty("--toggle-x", `${left + width / 2}px`);
+  root().style.setProperty("--toggle-y", `${top + height / 2}px`);
+  document.startViewTransition(() => setTheme(theme));
+}
+
 const rays = [
   "M16 3.5v2.5",
   "M6.8 7.3 8.6 9.1",
@@ -55,7 +66,9 @@ export function ThemeToggle() {
       aria-checked={isMorning}
       aria-label="Light mode"
       title={isMorning ? "Switch to dark" : "Switch to light"}
-      onClick={() => setTheme(isMorning ? "night" : "morning")}
+      onClick={(event) =>
+        switchTheme(isMorning ? "night" : "morning", event.currentTarget)
+      }
       className="grid size-10 shrink-0 place-items-center rounded-lg text-accent hover:bg-surface"
     >
       <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
