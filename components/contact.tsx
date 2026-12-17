@@ -3,7 +3,7 @@ import { CopyEmail } from "./copy-email";
 import { ResumeButton } from "./resume-button";
 
 const textLink =
-  "py-2 font-semibold underline decoration-accent-text decoration-2 underline-offset-4 hover:text-accent-text";
+  "py-2 font-semibold underline decoration-accent decoration-2 underline-offset-4 hover:text-accent";
 
 export function Contact() {
   const { contact, links } = site;
@@ -21,7 +21,7 @@ export function Contact() {
 
       <a
         href={`mailto:${links.email}`}
-        className="mt-8 inline-block py-1 font-heading text-[clamp(0.95rem,4.4vw,1.75rem)] font-extrabold tracking-tight text-accent-text underline decoration-2 underline-offset-4 [overflow-wrap:anywhere]"
+        className="mt-8 inline-block py-1 font-heading text-[clamp(0.95rem,4.4vw,1.75rem)] font-extrabold tracking-tight text-accent underline decoration-2 underline-offset-4 [overflow-wrap:anywhere]"
       >
         {links.email}
       </a>

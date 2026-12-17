@@ -46,7 +46,7 @@ export function SectionNav({ className = "" }: { className?: string }) {
             <a
               href={`#${id}`}
               aria-current={active === id ? "location" : undefined}
-              className="block border-b-2 border-transparent py-2 text-sm font-medium text-muted hover:text-text aria-[current]:border-amber aria-[current]:text-text sm:mx-2"
+              className="block border-b-2 border-transparent py-2 text-sm font-medium text-muted hover:text-text aria-[current]:border-accent aria-[current]:text-text sm:mx-2"
             >
               {label}
             </a>

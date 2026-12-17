@@ -38,7 +38,7 @@ export function Header() {
           href={site.links.resume}
           target="_blank"
           rel="noopener"
-          className="ml-1 rounded-lg bg-amber px-3 py-2 text-sm font-semibold text-ink hover:bg-[#ffcd70]"
+          className="ml-1 rounded-lg bg-accent px-3 py-2 text-sm font-semibold text-on-accent hover:bg-accent-hover"
         >
           Resume
           <span className="sr-only"> (PDF, opens in a new tab)</span>

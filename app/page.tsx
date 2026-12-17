@@ -4,8 +4,8 @@ import { Experience } from "@/components/experience";
 import { Header } from "@/components/header";
 import { Hero } from "@/components/hero";
 import { Leadership } from "@/components/leadership";
+import { Life } from "@/components/life";
 import { MotionProvider } from "@/components/motion-provider";
-import { Now } from "@/components/now";
 import { Projects } from "@/components/projects";
 import { Skills } from "@/components/skills";
 import { site } from "@/content/site";
@@ -15,7 +15,7 @@ export default function Home() {
     <MotionProvider>
       <a
         href="#main"
-        className="sr-only z-50 rounded-lg bg-amber px-4 py-2 font-semibold text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        className="sr-only z-50 rounded-lg bg-accent px-4 py-2 font-semibold text-on-accent focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
       >
         Skip to content
       </a>
@@ -27,7 +27,7 @@ export default function Home() {
         <Experience />
         <Leadership />
         <Skills />
-        <Now />
+        <Life />
         <Contact />
       </main>
       <footer className="border-t border-line">

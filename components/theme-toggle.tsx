@@ -53,10 +53,10 @@ export function ThemeToggle() {
       type="button"
       role="switch"
       aria-checked={isMorning}
-      aria-label="Morning mode"
-      title={isMorning ? "Switch to night" : "Switch to morning"}
+      aria-label="Light mode"
+      title={isMorning ? "Switch to dark" : "Switch to light"}
       onClick={() => setTheme(isMorning ? "night" : "morning")}
-      className="grid size-10 shrink-0 place-items-center rounded-lg text-accent-text hover:bg-surface"
+      className="grid size-10 shrink-0 place-items-center rounded-lg text-accent hover:bg-surface"
     >
       <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
         <clipPath id="above-horizon">

@@ -5,12 +5,15 @@
 
 export type ThemeDefault = "night" | "system";
 
+/** Width and height are the file's real size, so nothing jumps while it loads. */
+export type Photo = { src: string; alt: string; width: number; height: number };
+
 export type Project = {
   name: string;
   /** Where it was built, and when. */
   context: string;
   pitch: string;
-  /** Shows an amber badge. Leave out if there's no award. */
+  /** Shows a coloured badge. Leave out if there's no award. */
   award?: string;
   /** Adds the "Built for Singapore" tag. */
   forSingapore?: boolean;
@@ -21,7 +24,15 @@ export type Project = {
   links: { label: string; href: string }[];
   details: { problem: string; built: string; result: string };
   /** Screenshots and photos in /public/projects, under 200 KB each. */
-  images: { src: string; alt: string; width: number; height: number }[];
+  images: Photo[];
+};
+
+type Job = {
+  role: string;
+  org: string;
+  dates: string;
+  impact: string;
+  photo?: Photo;
 };
 
 /** Shown in this order. To add a project, copy a block and edit it. */
@@ -53,8 +64,20 @@ const projects: Project[] = [
         height: 633,
       },
       {
+        src: "/projects/macrotracker-graph.webp",
+        alt: "MacroTracker graph linking three related news articles",
+        width: 1280,
+        height: 630,
+      },
+      {
         src: "/projects/macrotracker-team.webp",
         alt: "Akshaya’s team on stage holding the 3rd place cheque",
+        width: 1100,
+        height: 825,
+      },
+      {
+        src: "/projects/macrotracker-hackathon.webp",
+        alt: "The MacroTracker team next to the FinTech Innovator’s Hackathon banner",
         width: 1100,
         height: 825,
       },
@@ -89,6 +112,12 @@ const projects: Project[] = [
         width: 1280,
         height: 538,
       },
+      {
+        src: "/projects/manago-team.webp",
+        alt: "The Manago team sitting together, one of them holding up the app on a phone",
+        width: 1100,
+        height: 825,
+      },
     ],
   },
   {
@@ -122,6 +151,12 @@ const projects: Project[] = [
         alt: "The Komunity team in front of a mural that says “For Public Good”",
         width: 1100,
         height: 825,
+      },
+      {
+        src: "/projects/komunity-working.webp",
+        alt: "The Komunity team around a table of laptops and sticky notes",
+        width: 900,
+        height: 1200,
       },
     ],
   },
@@ -219,24 +254,37 @@ export const site = {
     { id: "contact", label: "Contact" },
   ],
 
-  tldr: {
-    title: "TLDR: Akshaya",
-    time: "10:00 AM",
-    bullets: [
-      {
-        emoji: "🏆",
-        text: "3rd at NTU x Schroders FinTech hackathon with an AI news-ranking platform",
-      },
-      {
-        emoji: "🧠",
-        text: "Lodge Captain at SMU BIA AI Lodge, mentoring 8–10 students on LLMs, agents and RAG",
-      },
-      {
-        emoji: "⛑️",
-        text: "Red Cross first aider who co-led a programme for 130+ kids",
-      },
-    ],
-  },
+  /** The pile of photos on the home screen. Exactly four: their positions are set in components/photo-pile.tsx. */
+  heroPhotos: [
+    {
+      src: "/photos/vampire-lodge.webp",
+      alt: "Akshaya and the Vampire Lodge team at the AI Lodge Hackathon, one of them in a vampire cape",
+      width: 1200,
+      height: 900,
+      caption: "Vampire Lodge",
+    },
+    {
+      src: "/photos/wit-presenting.webp",
+      alt: "Akshaya presenting the finance role at an SMU Women in Tech session",
+      width: 900,
+      height: 1200,
+      caption: "Women in Tech",
+    },
+    {
+      src: "/photos/f1.webp",
+      alt: "Akshaya in front of a Singapore Grand Prix history display",
+      width: 900,
+      height: 1600,
+      caption: "F1 fan",
+    },
+    {
+      src: "/photos/red-cross-cycling.webp",
+      alt: "Akshaya and two Red Cross friends with their bikes by the sea",
+      width: 1100,
+      height: 825,
+      caption: "Red Cross",
+    },
+  ],
 
   about: {
     heading: "About",
@@ -246,8 +294,8 @@ export const site = {
     ],
     /** A square image in /public. */
     photo: {
-      src: "/night-to-morning.webp",
-      alt: "Akshaya’s profile picture: the dailyTLDR logo, with an amber sun on the horizon",
+      src: "/photos/akshaya.webp",
+      alt: "Akshaya smiling, in a white blouse",
     },
   },
 
@@ -260,6 +308,12 @@ export const site = {
       dates: "Apr – Jul 2025",
       impact:
         "Cleaned vaccination datasets and ran the summary statistics and logistic regression behind the team’s research on vaccine co-administration.",
+      photo: {
+        src: "/photos/ncid.webp",
+        alt: "Akshaya with the team at NCID",
+        width: 1200,
+        height: 900,
+      },
     },
     {
       role: "Customer Service Officer",
@@ -268,7 +322,7 @@ export const site = {
       impact:
         "Helped taxpayers and employers every day, working out basic tax computations and what to do next.",
     },
-  ],
+  ] as Job[],
 
   leadership: [
     {
@@ -278,6 +332,12 @@ export const site = {
       org: "SMU Red Cross",
       dates: "Apr – Dec 2026",
       text: "Co-led 9 committee members and 16 volunteers across 5 student care centres, on a budget of about $806.",
+      photo: {
+        src: "/photos/red-cross-first-aid.webp",
+        alt: "Red Cross volunteers outside a Singapore Red Cross first aid post",
+        width: 1200,
+        height: 900,
+      },
     },
     {
       number: "8–10",
@@ -286,6 +346,12 @@ export const site = {
       org: "SMU BIA AI Lodge",
       dates: "Aug – Nov 2026",
       text: "Co-led a 10-week applied AI programme on LLM APIs, agents and RAG, and helped each lodger build their own project.",
+      photo: {
+        src: "/photos/vampire-lodge-class.webp",
+        alt: "Vampire Lodge after a class on vector embeddings",
+        width: 1200,
+        height: 900,
+      },
     },
     {
       number: "3",
@@ -294,6 +360,12 @@ export const site = {
       org: "SMU Women in Tech",
       dates: "Apr 2026 – now",
       text: "Plan the yearly budget and manage spending for a social night, an info session and an interview workshop.",
+      photo: {
+        src: "/photos/wit-social-night.webp",
+        alt: "Everyone at the SMU Women in Tech Social Night 2026",
+        width: 978,
+        height: 715,
+      },
     },
     {
       number: "1",
@@ -302,6 +374,12 @@ export const site = {
       org: "SMU Red Cross",
       dates: "Dec 2025 – now",
       text: "Run recruitment, manpower and attendance, plan welfare sessions, and listen when something’s wrong.",
+      photo: {
+        src: "/photos/red-cross-youth.webp",
+        alt: "Red Cross Youth members at an event, some holding teddy bears",
+        width: 1200,
+        height: 900,
+      },
     },
   ],
 
@@ -312,13 +390,19 @@ export const site = {
     { group: "Data", items: ["Excel", "Logistic regression"] },
   ],
 
-  /** Update this monthly, so it stays current. */
-  now: {
-    date: "December 2026",
-    lines: [
-      "Building this site.",
-      "Adding a Sunday podcast and video to dailyTLDR.",
-      "Looking for a 2027 internship.",
+  /** The photo grid near the end of the page. */
+  life: {
+    heading: "Outside the code",
+    photos: [
+      { src: "/photos/friends.webp", alt: "Akshaya and friends posing in silly glasses and headbands", width: 1200, height: 899, caption: "Friends who commit to the bit" },
+      { src: "/photos/f1-car.webp", alt: "A blue Williams Formula 1 car on show in a mall", width: 900, height: 1200, caption: "Williams fan zone" },
+      { src: "/photos/cycling.webp", alt: "Cycling path on the bridge towards Marina Bay Sands", width: 900, height: 1200, caption: "Cycling past Marina Bay" },
+      { src: "/photos/tamizha.webp", alt: "Large group photo at a Tamizha event", width: 1200, height: 900, caption: "Tamizha" },
+      { src: "/photos/cs101.webp", alt: "Akshaya and classmates in front of a CS101 slide that says good luck", width: 1200, height: 900, caption: "CS101, good luck slide included" },
+      { src: "/photos/lodge-dinner.webp", alt: "Long dinner table with friends from AI Lodge", width: 900, height: 1200, caption: "AI Lodge dinner" },
+      { src: "/photos/cedar-guides.webp", alt: "Cedar Girl Guides in uniform, sitting together on a staircase", width: 1200, height: 900, caption: "Cedar Guides" },
+      { src: "/photos/nyjc-class.webp", alt: "Akshaya’s NYJC class in the school hall", width: 900, height: 1200, caption: "NYJC class" },
+      { src: "/photos/nyjc-orientation.webp", alt: "NYJC orientation group in red shirts", width: 900, height: 1200, caption: "NYJC orientation" },
     ],
   },
 

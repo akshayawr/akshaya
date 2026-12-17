@@ -38,7 +38,7 @@ function ProjectCard({
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
             <h3 className="text-2xl sm:text-3xl">{name}</h3>
             {award && (
-              <span className="rounded-md bg-amber px-2.5 py-1 text-sm font-semibold text-ink">
+              <span className="rounded-md bg-accent px-2.5 py-1 text-sm font-semibold text-on-accent">
                 {award}
               </span>
             )}
@@ -46,7 +46,7 @@ function ProjectCard({
           <p className="mt-1 text-sm text-muted">{context}</p>
           <p className="mt-4 text-lg">{pitch}</p>
           {forSingapore && (
-            <p className="mt-3 text-sm font-semibold text-accent-text">
+            <p className="mt-3 text-sm font-semibold text-accent">
               Built for Singapore
             </p>
           )}
@@ -69,7 +69,7 @@ function ProjectCard({
                 <li key={href}>
                   <a
                     href={href}
-                    className="inline-block py-1 font-semibold underline decoration-accent-text decoration-2 underline-offset-4 hover:text-accent-text"
+                    className="inline-block py-1 font-semibold underline decoration-accent decoration-2 underline-offset-4 hover:text-accent"
                   >
                     {label}
                     <span className="sr-only"> for {name}</span>
@@ -88,7 +88,7 @@ function ProjectCard({
             width="16"
             height="16"
             aria-hidden="true"
-            className="text-accent-text group-open:rotate-90 motion-safe:transition-transform"
+            className="text-accent group-open:rotate-90 motion-safe:transition-transform"
           >
             <path
               d="m6 3 5 5-5 5"
@@ -102,13 +102,13 @@ function ProjectCard({
           The story
           <span className="sr-only"> behind {name}</span>
         </summary>
-        <div className="mt-4 grid gap-x-12 gap-y-6 lg:grid-cols-2">
-          <dl className="max-w-[60ch] space-y-4">
+        <div className="mt-4 space-y-6">
+          <dl className="grid gap-x-10 gap-y-4 lg:grid-cols-3">
             <Detail term="The problem">{details.problem}</Detail>
             <Detail term={solo ? "What I built" : "What we built"}>{details.built}</Detail>
             <Detail term="The result">{details.result}</Detail>
           </dl>
-          <div className="space-y-4">
+          <div className="grid items-start gap-4 sm:grid-cols-2">
             {images.map(({ src, alt, width, height }) => (
               <Image
                 key={src}
@@ -116,7 +116,7 @@ function ProjectCard({
                 alt={alt}
                 width={width}
                 height={height}
-                sizes="(min-width: 1024px) 480px, 90vw"
+                sizes="(min-width: 1024px) 500px, (min-width: 640px) 45vw, 90vw"
                 className="h-auto w-full rounded-xl border border-line"
               />
             ))}

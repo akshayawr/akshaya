@@ -1,43 +1,30 @@
 @import "tailwindcss";
 
-/* ---------- Night and morning ---------- */
+/* ---------- Colours: dusty blue by day, slate by night ---------- */
 
 :root,
 [data-theme="night"] {
   color-scheme: dark;
-  --bg: #161e3c;
-  --surface: #28346a;
-  --text: #fff8ec;
-  --muted: #9aa3cc;
-  --line: #3a4780;
-  --accent-text: #ffbe46;
-  --focus: #ffbe46;
-
-  --block-far: #202a56;
-  --block-near: #28346a;
-  --window: #ffbe46;
-  --glow: rgb(255 190 70 / 0.34);
-  --sun-y: 62%;
-  --stars: 1;
+  --bg: #1b2433;
+  --surface: #273246;
+  --text: #e8ecf3;
+  --muted: #a9b4c8;
+  --line: #3d4a61;
+  --accent: #e7a6b6;
+  --on-accent: #1b2433;
+  --accent-hover: #f0bcc8;
 }
 
 [data-theme="morning"] {
   color-scheme: light;
-  --bg: #fff8ec;
-  --surface: #ffffff;
-  --text: #1c2240;
-  --muted: #545c86;
-  --line: #e3d8c4;
-  /* #FFBE46 on cream fails AA, so amber text deepens in the morning. */
-  --accent-text: #8a5200;
-  --focus: #1c2240;
-
-  --block-far: #f3dfbb;
-  --block-near: #e7cb9a;
-  --window: #fff8ec;
-  --glow: rgb(255 190 70 / 0.55);
-  --sun-y: 12%;
-  --stars: 0;
+  --bg: #cfd8e3;
+  --surface: #e3e9f0;
+  --text: #1b2433;
+  --muted: #455168;
+  --line: #a9b6c6;
+  --accent: #8a2846;
+  --on-accent: #ffffff;
+  --accent-hover: #a03354;
 }
 
 @theme inline {
@@ -46,9 +33,9 @@
   --color-text: var(--text);
   --color-muted: var(--muted);
   --color-line: var(--line);
-  --color-accent-text: var(--accent-text);
-  --color-amber: #ffbe46;
-  --color-ink: #1c2240;
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-hover: var(--accent-hover);
 
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-heading: var(--font-jakarta), system-ui, sans-serif;
@@ -83,36 +70,8 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--focus);
+    outline: 3px solid var(--accent);
     outline-offset: 3px;
-  }
-}
-
-/* ---------- Hero sky ---------- */
-
-.sun {
-  top: var(--sun-y);
-  box-shadow:
-    0 0 60px 20px var(--glow),
-    0 0 180px 90px var(--glow);
-}
-
-.stars {
-  opacity: var(--stars);
-}
-
-/* ---------- TLDR typing: plays once on load, text is always in the HTML ---------- */
-
-/* visibility, not opacity: opacity would give every letter its own GPU layer. */
-.type-char {
-  visibility: hidden;
-  animation: type-in 1ms linear forwards;
-  animation-delay: calc(var(--i) * 14ms + 350ms);
-}
-
-@keyframes type-in {
-  to {
-    visibility: visible;
   }
 }
 
@@ -125,25 +84,7 @@
 
   body {
     transition:
-      background-color 500ms ease,
-      color 500ms ease;
-  }
-
-  .sun {
-    transition: top 1200ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .stars,
-  .skyline * {
-    transition:
-      opacity 700ms ease,
-      fill 700ms ease;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .type-char {
-    visibility: visible;
-    animation: none;
+      background-color 400ms ease,
+      color 400ms ease;
   }
 }
