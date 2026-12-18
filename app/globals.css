@@ -75,6 +75,49 @@
   }
 }
 
+/* ---------- Background glow (see components/glow.tsx) ---------- */
+
+.glow {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.glow-berry {
+  top: -15vmax;
+  right: -10vmax;
+  width: 55vmax;
+  height: 55vmax;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--accent) 30%, transparent),
+    transparent
+  );
+}
+
+.glow-blue {
+  bottom: -20vmax;
+  left: -15vmax;
+  width: 60vmax;
+  height: 60vmax;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--muted) 38%, transparent),
+    transparent
+  );
+}
+
+.glow-small {
+  top: 40%;
+  left: 45%;
+  width: 30vmax;
+  height: 30vmax;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--accent) 20%, transparent),
+    transparent
+  );
+}
+
 /* ---------- Motion: everything that moves is opt-in ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
@@ -106,6 +149,32 @@
 
   details[open]::details-content {
     height: auto;
+  }
+
+  /* The background glow drifts. Each blob takes its own path and pace. */
+  .glow {
+    will-change: transform;
+  }
+
+  .glow-berry {
+    animation: drift-a 26s ease-in-out infinite alternate;
+  }
+
+  .glow-blue {
+    animation: drift-b 32s ease-in-out infinite alternate;
+  }
+
+  .glow-small {
+    animation: drift-c 21s ease-in-out infinite alternate;
+  }
+
+  /* Project cards slide up into place as you scroll to them. */
+  @supports (animation-timeline: view()) {
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
   }
 
   /* Album photos land on the page one after another. */
@@ -143,5 +212,30 @@ html:has(dialog[open]) {
 @keyframes fade-in {
   from {
     opacity: 0;
+  }
+}
+
+@keyframes drift-a {
+  to {
+    transform: translate(-18vmax, 22vmax) scale(1.15);
+  }
+}
+
+@keyframes drift-b {
+  to {
+    transform: translate(22vmax, -16vmax) scale(0.9);
+  }
+}
+
+@keyframes drift-c {
+  to {
+    transform: translate(-25vmax, -12vmax) scale(1.3);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(60px) scale(0.97);
   }
 }

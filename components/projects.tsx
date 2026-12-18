@@ -7,7 +7,7 @@ export function Projects() {
     <Section id="projects" title="Projects" level={1}>
       <ul className="space-y-6">
         {site.projects.map((project, index) => (
-          <li key={project.name}>
+          <li key={project.name} className="rise">
             {/* The first story starts open, so there's something to see. */}
             <ProjectCard {...project} startOpen={index === 0} />
           </li>
@@ -110,15 +110,19 @@ function ProjectCard({
           </dl>
           <div className="grid items-start gap-4 sm:grid-cols-2">
             {images.map(({ src, alt, width, height }) => (
-              <Image
+              <div
                 key={src}
-                src={src}
-                alt={alt}
-                width={width}
-                height={height}
-                sizes="(min-width: 1024px) 500px, (min-width: 640px) 45vw, 90vw"
-                className="h-auto w-full rounded-xl border border-line"
-              />
+                className="group/shot overflow-hidden rounded-xl border border-line"
+              >
+                <Image
+                  src={src}
+                  alt={alt}
+                  width={width}
+                  height={height}
+                  sizes="(min-width: 1024px) 500px, (min-width: 640px) 45vw, 90vw"
+                  className="h-auto w-full motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover/shot:scale-105"
+                />
+              </div>
             ))}
           </div>
         </div>

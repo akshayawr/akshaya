@@ -295,21 +295,6 @@ export const site = {
    * The first photo goes on top of the stack.
    */
   pages: {
-    about: {
-      href: "/about",
-      label: "About me",
-      description:
-        "About Akshaya Meiyappan, a Computer Science student at SMU, with photo albums from outside the code.",
-      cover: {
-        focus: "top",
-        text: "Who I am, and albums of school, friends, concerts and food.",
-        photos: [
-          "/photos/akshaya.webp",
-          "/photos/friends.webp",
-          "/photos/cycling.webp",
-        ],
-      },
-    },
     projects: {
       href: "/projects",
       label: "Projects",
@@ -339,6 +324,21 @@ export const site = {
         ],
       },
     },
+    about: {
+      href: "/about",
+      label: "About me",
+      description:
+        "About Akshaya Meiyappan, a Computer Science student at SMU, with photo albums from outside the code.",
+      cover: {
+        focus: "top",
+        text: "Who I am, and albums of school, friends, concerts and food.",
+        photos: [
+          "/photos/akshaya.webp",
+          "/photos/friends.webp",
+          "/photos/cycling.webp",
+        ],
+      },
+    },
   } satisfies Record<string, Page>,
 
   /**
@@ -355,7 +355,7 @@ export const site = {
     [
       { src: "/photos/friends.webp", alt: "Akshaya and friends posing in silly glasses and headbands", width: 1200, height: 899, caption: "SMU" },
       { src: "/photos/lodge-hackathon.webp", alt: "All the lodges together at the AI Lodge Hackathon 2026", width: 1200, height: 900, caption: "AI Lodge Hackathon" },
-      { src: "/photos/little-akshaya.webp", alt: "Akshaya as a child, in a red outfit and jewellery", width: 900, height: 870, caption: "Me, a while ago" },
+      { src: "/photos/nyjc-grad.webp", alt: "Akshaya and NYJC friends in uniform under a yellow balloon arch with bees", width: 900, height: 1200, caption: "NYJC" },
       { src: "/photos/red-cross-selfie.webp", alt: "Red Cross friends on a staircase, taking a selfie", width: 1200, height: 900, caption: "Red Cross" },
     ],
     [
@@ -367,7 +367,7 @@ export const site = {
     [
       { src: "/photos/friends-chitrakala.webp", alt: "Akshaya and friends in sarees with a dancer in full costume, at Chitrakala Arts", width: 1200, height: 800, caption: "Friends" },
       { src: "/photos/cedar-guides-balloons.webp", alt: "Six Cedar Girl Guides in uniform, one holding up balloons", width: 1024, height: 768, caption: "Cedar Guides" },
-      { src: "/photos/nyjc-grad.webp", alt: "Akshaya and NYJC friends in uniform under a yellow balloon arch with bees", width: 900, height: 1200, caption: "NYJC" },
+      { src: "/photos/little-akshaya.webp", alt: "Akshaya as a child, in a red outfit and jewellery", width: 900, height: 870, caption: "Me, a while ago" },
       { src: "/photos/nyjc-red-cross.webp", alt: "NYJC Red Cross members in red Nanyang Junior College shirts", width: 1200, height: 900, caption: "NYJC Red Cross" },
     ],
   ] as Photo[][],
