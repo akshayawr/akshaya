@@ -474,7 +474,7 @@ export const site = {
     {
       school: "Nanyang Junior College",
       course: "GCE A Levels: Physics, Chemistry, Maths and Economics",
-      grade: "AAAA",
+      grade: "AAAA, 4 H2 distinctions",
       dates: "Feb 2023 – Nov 2024",
     },
   ],
@@ -482,6 +482,7 @@ export const site = {
   awards: [
     { award: "3rd Place", event: "NTU x Schroders FinTech Innovators Hackathon", year: "2026" },
     { award: "Finalist", event: "HEAP Hackathon", year: "2026" },
+    { award: "SINDA Excellence Award", event: "Singapore Indian Development Association", year: "2025" },
     { award: "Silver Award", event: "NTU Nanyang Research Programme", year: "2024" },
   ],
 
@@ -519,8 +520,6 @@ export const site = {
       {
         title: "Before SMU",
         photos: [
-          { src: "/photos/cedar-guides-group.webp", alt: "Cedar Girl Guides in uniform, sitting and standing along a low wall", width: 1200, height: 900, caption: "Cedar Guides" },
-          { src: "/photos/cedar-guides-balloons.webp", alt: "Six Cedar Girl Guides in uniform, one holding up balloons", width: 1024, height: 768, caption: "Cedar Guides" },
           { src: "/photos/cedar-guides.webp", alt: "Cedar Girl Guides in uniform, sitting together on a staircase", width: 1200, height: 900, caption: "Cedar Guides" },
           { src: "/photos/cedar-helikopter.webp", alt: "Class photo in red and yellow shirts under a sign that says 4 Helikopter", width: 1200, height: 900, caption: "Cedar, 4 Helikopter" },
           { src: "/photos/cedar-class-yellow.webp", alt: "Cedar classmates in yellow shirts crowding into a classroom selfie", width: 1200, height: 902, caption: "Cedar class" },

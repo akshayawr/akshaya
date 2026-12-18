@@ -39,7 +39,7 @@ All the text and links are in [`content/site.ts`](content/site.ts). Components o
 
 First-time visitors get light or dark from their device setting, and their own choice is remembered. Set `defaultTheme` to `"night"` to always start dark. The colours are CSS variables at the top of `app/globals.css`.
 
-Animations, including the drifting glow behind Projects, switch off for visitors who have reduced motion turned on.
+Animations, including the moving dots behind Projects, switch off for visitors who have reduced motion turned on.
 
 ## Project structure
 
