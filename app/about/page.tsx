@@ -3,10 +3,9 @@ import { About } from "@/components/about";
 import { NextPage } from "@/components/covers";
 import { Life } from "@/components/life";
 import { site } from "@/content/site";
+import { pageMetadata } from "@/lib/metadata";
 
-const { label, description } = site.pages.about;
-
-export const metadata: Metadata = { title: label, description };
+export const metadata: Metadata = pageMetadata(site.pages.about);
 
 export default function AboutPage() {
   return (

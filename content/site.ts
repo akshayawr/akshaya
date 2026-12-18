@@ -3,7 +3,7 @@
  * Edit the text, save, push. No component changes needed.
  */
 
-export type ThemeDefault = "night" | "system";
+export type ThemeDefault = "morning" | "night" | "system";
 
 /** Width and height are the file's real size, so nothing jumps while it loads. */
 export type Photo = {
@@ -266,18 +266,20 @@ export const site = {
     "Year 2 Computer Science Undergraduate @ SMU",
   url: "https://akshaya-meiyappan.vercel.app",
 
+  /** What Google, WhatsApp, LinkedIn and others show for a link to the site. */
   seo: {
-    title: "Akshaya Meiyappan | CS @ SMU, AI and full-stack",
+    title: "Akshaya Meiyappan | Computer Science @ SMU",
     description:
-      "Akshaya Meiyappan is a Year 2 Computer Science student at SMU who builds AI and full-stack projects, and is looking for a 2027 internship.",
+      "Year 2 Computer Science undergraduate at SMU, looking for a 2027 internship in software, AI or fintech. See my projects, experience and a bit about me.",
   },
 
   /**
    * What first-time visitors see. Their own choice is remembered after that.
-   * "night"  = always start dark.
-   * "system" = follow the visitor's device setting.
+   * "morning" = always start light.
+   * "night"   = always start dark.
+   * "system"  = follow the visitor's device setting.
    */
-  defaultTheme: "system" as ThemeDefault,
+  defaultTheme: "morning" as ThemeDefault,
 
   links: {
     email: "akshaya.m.2025@computing.smu.edu.sg",
@@ -468,7 +470,6 @@ export const site = {
     {
       school: "Singapore Management University",
       course: "BSc Computer Science, graduating 2029",
-      grade: "GPA 3.49 / 4.0",
       dates: "Aug 2025 – now",
     },
     {

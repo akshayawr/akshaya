@@ -49,7 +49,7 @@ export function ThemeToggle() {
   const theme = useSyncExternalStore<Theme>(
     subscribe,
     readTheme,
-    () => "night",
+    () => "morning",
   );
   const isMorning = theme === "morning";
   const pathname = usePathname();

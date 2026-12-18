@@ -14,6 +14,6 @@ export function themeScript(fallback: ThemeDefault) {
   const initial =
     fallback === "system"
       ? `matchMedia("(prefers-color-scheme: light)").matches?"morning":"night"`
-      : `"night"`;
+      : `"${fallback}"`;
   return `(function(){var t;try{t=localStorage.getItem("${THEME_KEY}")}catch(e){}if(t!=="night"&&t!=="morning")t=${initial};document.documentElement.setAttribute("data-theme",t)})()`;
 }

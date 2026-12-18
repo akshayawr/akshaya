@@ -3,10 +3,9 @@ import { Constellation } from "@/components/constellation";
 import { NextPage } from "@/components/covers";
 import { Projects } from "@/components/projects";
 import { site } from "@/content/site";
+import { pageMetadata } from "@/lib/metadata";
 
-const { label, description } = site.pages.projects;
-
-export const metadata: Metadata = { title: label, description };
+export const metadata: Metadata = pageMetadata(site.pages.projects);
 
 export default function ProjectsPage() {
   return (

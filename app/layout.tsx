@@ -4,6 +4,7 @@ import { Contact } from "@/components/contact";
 import { Header } from "@/components/header";
 import { MotionProvider } from "@/components/motion-provider";
 import { site } from "@/content/site";
+import { openGraph } from "@/lib/metadata";
 import { THEME_COLOR, themeScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -26,15 +27,22 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: site.seo.title, template: `%s | ${site.name}` },
   description: site.seo.description,
+  openGraph: {
+    ...openGraph,
+    title: site.seo.title,
+    description: site.seo.description,
+    url: "/",
+  },
 };
 
-export const viewport: Viewport = { themeColor: THEME_COLOR.night };
+// Matches the light theme everyone starts on. The toggle updates it.
+export const viewport: Viewport = { themeColor: THEME_COLOR.morning };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en-SG"
-      data-theme="night"
+      data-theme="morning"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${heading.variable} ${body.variable} ${mono.variable}`}

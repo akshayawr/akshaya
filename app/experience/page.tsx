@@ -5,10 +5,9 @@ import { Experience } from "@/components/experience";
 import { Leadership } from "@/components/leadership";
 import { Skills } from "@/components/skills";
 import { site } from "@/content/site";
+import { pageMetadata } from "@/lib/metadata";
 
-const { label, description } = site.pages.experience;
-
-export const metadata: Metadata = { title: label, description };
+export const metadata: Metadata = pageMetadata(site.pages.experience);
 
 export default function ExperiencePage() {
   return (

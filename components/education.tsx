@@ -10,7 +10,7 @@ export function Education() {
             <li key={school}>
               <h3 className="text-xl">{school}</h3>
               <p className="mt-1">{course}</p>
-              <p className="font-semibold text-accent">{grade}</p>
+              {grade && <p className="font-semibold text-accent">{grade}</p>}
               <p className="mt-1 font-mono text-sm text-muted">{dates}</p>
             </li>
           ))}
